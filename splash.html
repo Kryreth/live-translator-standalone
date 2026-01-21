@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Translator</title>
+    <style>
+:root {
+        --accent: #3cd278;
+        --bg: rgba(0, 0, 0, 0.65);
+        --panel: rgba(6, 10, 18, 0.9);
+        --neon: rgba(60, 210, 120, 0.80);
+        --text: rgba(255, 255, 255, 0.95);
+        --muted: rgba(255, 255, 255, 0.65);
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        background: transparent;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+        overflow: hidden;
+        overscroll-behavior: none;
+      }
+      .wrap {
+        width: 100%;
+        height: 100%;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+      .panel {
+        width: 480px;
+        border-radius: 18px;
+        background: var(--panel);
+        box-shadow: 0 0 40px rgba(0,0,0,0.6), 0 0 30px rgba(60, 210, 120,0.18);
+        border: 1px solid rgba(60, 210, 120,0.18);
+        padding: 26px 26px 22px;
+        max-width: calc(100vw - 48px);
+        max-height: calc(100vh - 48px);
+      }
+      .title {
+        font-size: 34px;
+        font-weight: 800;
+        letter-spacing: 3px;
+        text-align: center;
+        color: var(--text);
+        text-shadow: 0 0 14px rgba(60, 210, 120,0.35);
+      }
+      .sub {
+        margin-top: 6px;
+        text-align: center;
+        color: var(--muted);
+        letter-spacing: 1.2px;
+        font-size: 12px;
+      }
+      .bar {
+        margin-top: 22px;
+        height: 10px;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.08);
+        overflow: hidden;
+        border: 1px solid rgba(255,255,255,0.12);
+      }
+      .bar > div {
+        width: 65%;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, rgba(60, 210, 120,0.3), rgba(60, 210, 120,0.85));
+        animation: move 2.2s ease-in-out infinite;
+      }
+      @keyframes move {
+        0% { transform: translateX(-30%); }
+        50% { transform: translateX(20%); }
+        100% { transform: translateX(-30%); }
+      }
+      .steps {
+        margin-top: 18px;
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .steps .dot {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        margin-right: 8px;
+        border-radius: 50%;
+        background: rgba(60, 210, 120,0.7);
+        box-shadow: 0 0 10px rgba(60, 210, 120,0.35);
+      }
+      .hint {
+        margin-top: 12px;
+        font-size: 11px;
+        color: rgba(255,255,255,0.45);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="panel">
+        <div class="title">Live Translator</div>
+        <div class="sub">STREAMDACHI COMPANION</div>
+        <div class="bar"><div></div></div>
+        <div class="steps">
+          <div><span class="dot"></span>Starting Electron</div>
+          <div><span class="dot"></span>Starting backend</div>
+          <div><span class="dot"></span>Waiting for backend health</div>
+          <div><span class="dot"></span>Launching UI</div>
+        </div>
+        <div class="hint">If this stays here too long, check the console for backend errors.</div>
+      </div>
+    </div>
+
+    <script>
+      // Ensure the splash content always fits without scrollbars (all window sizes).
+      (function () {
+        const panel = document.querySelector(".panel");
+        if (!panel) return;
+
+        function fit() {
+          const padding = 24;
+          const vw = Math.max(1, window.innerWidth - padding * 2);
+          const vh = Math.max(1, window.innerHeight - padding * 2);
+
+          // Measure natural size.
+          panel.style.transform = "none";
+          const rect = panel.getBoundingClientRect();
+          const scale = Math.min(1, vw / rect.width, vh / rect.height);
+
+          panel.style.transformOrigin = "center";
+          panel.style.transform = `scale(${scale})`;
+        }
+
+        window.addEventListener("resize", fit);
+        requestAnimationFrame(fit);
+        setTimeout(fit, 50);
+      })();
+    </script>
+  </body>
+</html>
